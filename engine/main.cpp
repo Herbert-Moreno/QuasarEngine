@@ -1,12 +1,12 @@
 #include <print>
 #include "./core/math/Matrix.h"
 
-int main(int argc, char** argv) {
-  Math::Mat2x2 m;
+int main() {
+  Math::Mat3x3 m2;
+  m2 = m2.identity();
 
-  m(0,0) = 2.0f;
   std::println("Hello Zig");
-  std::printf("%f", m(0, 1));
+  m2.print();
 
   return 0;
 }
