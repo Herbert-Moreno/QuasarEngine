@@ -1,16 +1,20 @@
 
-##Estrutura do Motor
-── Engine (como linked-library sempre rodando pelo MPU)
-    └── Core
-        ├── Renderer (responsável por renderizar e juntar num framebuffer)
-        ├── Physics (responsável por toda lógica fisica simples)
-        ├── Meshes (carregador de malhas)
-        ├── Audio (audio)
-        ├── Images (carregador de imagens em array)
-        ├── LuaI (interpretador lua)
-        ├── Math
-        └── DefaultComponents
-── Game
-    ├── -Engine (linka ao lib no runtime)
-    ├── injeta codigo lua no runtime
-    └── tem todo seu conteúdo tranformado em valores simplificados para serem lidos serialmente
+## Estrutura do Motor
+
+```text
+Engine (biblioteca vinculada, executada continuamente pelo MPU)
+└── Core
+    ├── Renderer           # Responsável pela renderização e composição do framebuffer
+    ├── Physics            # Responsável pela lógica de física básica
+    ├── Meshes             # Carregamento e gerenciamento de malhas
+    ├── Audio              # Processamento e reprodução de áudio
+    ├── Images             # Carregamento e gerenciamento de imagens em arrays
+    ├── LuaI               # Interpretador Lua
+    ├── Math               # Funções e utilitários matemáticos
+    └── DefaultComponents  # Componentes padrão da engine
+
+Game
+├── Engine                 # Vincula a biblioteca da engine durante a execução
+├── Lua Runtime            # Injeta código Lua no ambiente de execução
+└── Game Content           # Armazena o conteúdo do jogo em valores simplificados e serializáveis
+```
