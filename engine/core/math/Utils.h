@@ -2,6 +2,7 @@
 #define MATH_UTILS_H
 
 #include <type_traits>
+#include <numbers>
 
 namespace Math {
 

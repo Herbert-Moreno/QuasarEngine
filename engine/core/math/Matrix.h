@@ -74,5 +74,18 @@ public:
 using Mat2x2 = Matrix<float, 2, 2>;
 using Mat3x3 = Matrix<float, 3, 3>;
 using Mat4x4 = Matrix<float, 4, 4>;
+
+Mat4x4 perspective_view_matrix(int fov_degrees, float aspect, float near, float far) {
+    float fov = fov_degrees*(std::numbers::pi_v<float>/180);
+    float f = 1.0f / tanf(fov * 0.5f);
+    Mat4x4 result;
+    result(0,0) = f/aspect;
+    result(1,1) = f;
+    result(2,2) = (far + near) / (near - far);
+    result(2,3) = -1.0f;
+    result(3,2) = (2.0f * far * near) / (near - far);
+    
+    return result;
+}
 }
 #endif
