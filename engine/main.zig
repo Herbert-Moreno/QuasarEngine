@@ -17,15 +17,28 @@ pub fn main(init : std.process.Init) !void {
         }
     }
 
-    buffer.line(.init(7.0, 3.0), .init(12.0, 37.0), .BLUE);
-    buffer.line(.init(62.0,53.0), .init(12.0,37.0), .GREEN);
-    buffer.line(.init(62.0,53.0), .init(7.0,3.0), .YELLOW);
-    buffer.line(.init(7.0,3.0), .init(62.0,53.0), .RED);
+    const a = engine.Vector.Vec2.init(7.0, 3.0);
+    const b = engine.Vector.Vec2.init(12.0, 37.0);
+    const c = engine.Vector.Vec2.init(62.0, 53.0);
 
-    try savePpmRgb565(init.io, "test.ppm", W, H, buffer.buffer);
+    const center = engine.Vector.Vec2.init(
+        (a.x + b.x + c.x) / 3.0,
+        (a.y + b.y + c.y) / 3.0,
+    );
+
+    const angle = 180.0 * std.math.pi / 180.0;
+
+    buffer.triangle(
+        engine.Matrix.vec_mat_ops.rotate_around(a, center, angle),
+        engine.Matrix.vec_mat_ops.rotate_around(b, center, angle),
+        engine.Matrix.vec_mat_ops.rotate_around(c, center, angle),
+        .RED,
+    );
+
+    try savePpm(init.io, "test.ppm", W, H, buffer.buffer);
 }
 
-pub fn savePpmRgb565(
+pub fn savePpm(
     io: std.Io,
     path: []const u8,
     width: usize,
@@ -41,10 +54,8 @@ pub fn savePpmRgb565(
     var file_writer = file.writer(io, &write_buf);
     const writer = &file_writer.interface;
 
-    // Cabeçalho P6 padrão (0..255 por canal)
     try writer.print("P6\n{d} {d}\n255\n", .{ width, height });
-
-    // Desempacota 1 pixel u16 (RGB565) em 3 bytes RGB
+    
     for (pixels) |px| {
         const r5: u16 = (px >> 11) & 0x1F;
         const g6: u16 = (px >> 5) & 0x3F;

@@ -170,13 +170,13 @@ pub const ops = struct {
     } 
 
     pub fn length_vec2(a : Vec2) @TypeOf(a.x) {
-        return @sqrt(dot_vec2(a, a));
+        return 0.5*(dot_vec2(a, a));
     }
     pub fn length_vec3(a : Vec3) @TypeOf(a.x) {
-        return @sqrt(dot_vec3(a, a));
+        return 0.5*(dot_vec3(a, a));
     }
     pub fn length_vec4(a : Vec4) @TypeOf(a.x) {
-        return @sqrt(dot_vec4(a, a));
+        return 0.5*(dot_vec4(a, a));
     }
 
     pub fn distance_vec2(a : Vec2, b : @TypeOf(a)) @TypeOf(a.x) {
